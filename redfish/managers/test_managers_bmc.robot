@@ -19,6 +19,7 @@ Test Tags        Managers_BMC
 *** Variables ***
 
 ${SYSTEM_SHUTDOWN_TIME}    ${5}
+${MAC_ADDRESS_INTERFACE_FILTER}    ${EMPTY}
 
 # Strings to check from journald.
 ${REBOOT_REGEX}    ^\-- Boot | Startup finished
@@ -84,6 +85,15 @@ Verify MAC Address Property Is Populated
         # Skip channel if is_valid is false for the channel number
         IF  ${active_channel_config["${channel_number}"]["is_valid"]}==${FALSE}  CONTINUE
 
+        ${interface_name}=  Set Variable
+        ...  ${active_channel_config["${channel_number}"]["name"]}
+
+        # QEMU can select one interface (for example eth0) with this filter.
+        # An empty filter keeps checking every valid IPMI channel on hardware.
+        IF  '${MAC_ADDRESS_INTERFACE_FILTER}' != '${EMPTY}' and '${interface_name}' != '${MAC_ADDRESS_INTERFACE_FILTER}'
+            CONTINUE
+        END
+
         # Get ethernet valid paths in redfish.
         # Example: ['/redfish/v1/Managers/${MANAGER_ID}/EthernetInterfaces']
         ${eth_interface}=  redfish_utils.Get Endpoint Path List
@@ -92,7 +102,7 @@ Verify MAC Address Property Is Populated
         # Get the MACAddress attrivute value with the 'name': 'eth0'.
         # Example: /redfish/v1/Managers/${MANAGER_ID}/EthernetInterfaces/eth0
         ${redfish_mac_addr}=  Redfish.Get Attribute
-        ...  ${eth_interface[0]}/${active_channel_config["${channel_number}"]["name"]}
+        ...  ${eth_interface[0]}/${interface_name}
         ...  MACAddress
     END
 
