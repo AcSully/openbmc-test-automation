@@ -27,3 +27,45 @@
 # Check the QEMU eth0 manager MAC address.
 --include Verify_MAC_Address_Property_Is_Populated
 --variable MAC_ADDRESS_INTERFACE_FILTER:eth0
+# Check read-only BMC manager resources supported by QEMU.
+--include Verify_Redfish_BMC_Firmware_Version
+--include Verify_Redfish_BMC_Manager_Properties
+--include Verify_Managers_Collection_Unsupported_Methods
+--include Verify_Redfish_BMC_Manager_Unsupported_Methods
+--include Verify_Redfish_BMC_Manager_ResetActionInfo_Unsupported_Methods
+# ATK QEMU account and session coverage
+--include GET_Redfish_Hypermedia_Without_Login
+--include Verify_Service_Root_Unsupported_Methods
+--include Redfish_Login_Using_Unsecured_HTTP
+--include Redfish_Login_Using_HTTPS_Wrong_Port_80_Protocol
+--include Attempt_Login_With_Expired_Session
+--include Create_Multiple_Login_Sessions_And_Verify
+--include Create_Session_And_Verify_Response_Code_Using_Different_Credentials
+--include Create_Session_And_Verify_Response_Code_Using_Operator_Credentials
+--include Verify_Session_Login_And_Logout_For_Newly_Created_User
+--include Create_Session_And_Check_Connection_Stability
+--variable DURATION:3m
+--include Verify_Admin_User_Creation_Without_Enabling_It
+--include Verify_Operator_User_Creation_Without_Enabling_It
+--include Verify_Readonly_User_Creation_Without_Enabling_It
+--include Verify_Error_Upon_Creating_Same_Users_With_Different_Privileges
+--include Verify_Modifying_User_Attributes
+--include Verify_Modifying_Operator_User_Attributes
+--include Verify_User_Account_Locked
+--include Verify_User_Account_Unlock
+--include Verify_Admin_User_Privilege
+--include Verify_Operator_User_Role_Change_Using_Admin_Privilege_User
+--include Verify_Operator_User_Privilege
+--include Verify_ReadOnly_User_Privilege
+--include Verify_Standard_User_Roles_Defined_By_Redfish
+--include Verify_Minimum_Password_Length_For_Redfish_Admin_And_Readonly_User
+--include Verify_History_Password_For_Redfish_Admin_And_Readonly_User
+--include Verify_Configure_BasicAuth_Enable_And_Disable
+--include Verify_Admin_And_Readonly_User_Password_Is_Not_Same_As_Username
+--include Verify_Redfish_Update_Service_Enabled
+--include Verify_BMC_Version_Matches_With_FirmwareInventory
+--include Verify_Redfish_Software_ID
+--include Verify_Redfish_FirmwareInventory_Is_Updateable
+--include Verify_Redfish_Software_Image_And_Firmware_Inventory_Are_Same
+--include Check_Redfish_Functional_Image_Version_Is_Same
+--include Check_If_Firmware_Image_Is_Same_In_Firmware_Inventory_And_Redfish_Read_Operation
